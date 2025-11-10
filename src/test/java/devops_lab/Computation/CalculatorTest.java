@@ -7,7 +7,6 @@ import java.util.stream.Stream;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -79,20 +78,16 @@ public class CalculatorTest {
 	}
 	
 	@Test
-	public void divide_byZero() {		
-			assertThrows(IllegalArgumentException.class, () -> calculator.divide(10,0));
+	@DisplayName("Divide two numbers (Positive)")
+    public void testDivide_PositiveCase_Works() {
+        // We use the existing 'calculator' instance initialized in @BeforeEach
+        assertEquals(2, calculator.divide(10, 5), "Should correctly divide 10 by 5");
 	}
 	
 	@Test
-    void testDivide_NegativeCase_ByZero() {
-        Calculator calc = new Calculator();
-        
-        // Assertions.assertThrows is MANDATORY for testing exception handling.
-        // It passes if the code block inside the lambda function THROWS the specified exception.
-        Assertions.assertThrows(IllegalArgumentException.class, () -> {
-            calc.divide(10, 0); 
-        }, "Should throw IllegalArgumentException when dividing by zero.");
-    }
+	public void divide_byZero() {		
+			assertThrows(IllegalArgumentException.class, () -> calculator.divide(10,0));
+	}
 	
 	@AfterEach
 	void afterEachTest(TestInfo testInfo) {
